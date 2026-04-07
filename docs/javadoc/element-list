@@ -1,0 +1,7 @@
+com.example.customers
+com.example.customers.config
+com.example.customers.controller
+com.example.customers.dto
+com.example.customers.entity
+com.example.customers.repository
+com.example.customers.service

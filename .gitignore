@@ -1,0 +1,29 @@
+# Build output
+build/
+out.txt
+err.txt
+
+# Gradle
+.gradle/
+gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Agent/IDE tooling
+.playwright-mcp/
+agents-old.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.swp

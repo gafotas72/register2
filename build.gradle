@@ -1,0 +1,97 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.0'
+    id 'io.spring.dependency-management' version '1.1.4'
+    id 'com.github.spotbugs' version '6.0.11'
+    id 'checkstyle'
+}
+
+group = 'com.example'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = '17'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+    compileOnly 'org.projectlombok:lombok'
+    compileOnly 'com.github.spotbugs:spotbugs-annotations:4.8.4'
+    annotationProcessor 'org.projectlombok:lombok'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+    runtimeOnly 'org.postgresql:postgresql'
+    runtimeOnly 'com.h2database:h2'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testImplementation 'org.testng:testng:7.8.0'
+    testImplementation 'org.mockito:mockito-core'
+}
+
+test {
+    useTestNG {
+        outputDirectory = file("$buildDir/test-results/testng")
+    }
+    testLogging {
+        showStandardStreams = true
+        events "started", "passed", "skipped", "failed"
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.annotationProcessorPath = configurations.annotationProcessor
+}
+
+spotbugs {
+    ignoreFailures = false
+    showStackTraces = true
+    showProgress = false
+    excludeFilter = file("$projectDir/config/spotbugs/exclude.xml")
+}
+
+spotbugsMain {
+    reports {
+        html.required = true
+        html.outputLocation = file("$buildDir/reports/spotbugs/main.html")
+    }
+}
+
+spotbugsTest {
+    reports {
+        html.required = true
+        html.outputLocation = file("$buildDir/reports/spotbugs/test.html")
+    }
+}
+
+checkstyle {
+    ignoreFailures = false
+    toolVersion = '10.12.5'
+    configFile = file("$projectDir/config/checkstyle/checkstyle.xml")
+}
+
+tasks.withType(Checkstyle).configureEach {
+    reports {
+        html.required = true
+        xml.required = false
+    }
+}
+
+javadoc {
+    options.encoding = 'UTF-8'
+    options.author = true
+    options.version = true
+    options.links(
+        'https://docs.oracle.com/en/java/javase/17/docs/api/',
+        'https://docs.spring.io/spring-boot/docs/3.2.0/api/'
+    )
+    options.destinationDirectory = file("$projectDir/docs/javadoc")
+    source = sourceSets.main.allJava
+}
